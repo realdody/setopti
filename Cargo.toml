@@ -1,0 +1,17 @@
+[package]
+name = "setopti"
+version = "2.75.0"
+edition = "2021"
+description = "OptiScaler Setup Utility — cross-platform replacement for setup.bat"
+
+[profile.release]
+opt-level = "z"        # Optimize for size
+lto = "fat"            # Full link-time optimization
+codegen-units = 1      # Maximise optimization surface
+strip = true           # Remove symbols
+panic = "abort"        # No unwind tables
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+ureq = { version = "3", default-features = false, features = ["rustls"] }
